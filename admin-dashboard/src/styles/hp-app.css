@@ -3,22 +3,23 @@
   min-height: 100vh;
   min-height: 100dvh;
   background:
-    linear-gradient(180deg, #f9fafc 0%, #eef1f5 100%);
-  color: #242933;
+    radial-gradient(circle at top center, rgba(229, 9, 20, 0.08), transparent 45%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  color: #1e293b;
 }
 
 .hp-loading-screen {
   display: grid;
   place-items: center;
-  color: #68707d;
-  font-weight: 750;
+  color: #64748b;
+  font-weight: 700;
 }
 
 .hp-app-shell {
   display: flex;
   justify-content: center;
-  padding: max(14px, env(safe-area-inset-top)) 14px
-    max(14px, env(safe-area-inset-bottom));
+  padding: max(16px, env(safe-area-inset-top)) 14px
+    max(16px, env(safe-area-inset-bottom));
 }
 
 .hp-login-screen {
@@ -27,15 +28,15 @@
 
 .hp-login-panel,
 .hp-dashboard-panel {
-  width: min(100%, 520px);
+  width: min(100%, 480px);
 }
 
 .hp-login-panel {
-  padding: 28px;
-  border: 1px solid #dfe5ee;
-  border-radius: 8px;
+  padding: 32px 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
   background: #ffffff;
-  box-shadow: 0 14px 34px rgba(28, 34, 45, 0.1);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.08);
 }
 
 .hp-brand-mark {
@@ -44,16 +45,19 @@
   height: 54px;
   margin-bottom: 18px;
   place-items: center;
-  border-radius: 8px;
-  background: #e50914;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
   color: #ffffff;
-  font-weight: 850;
+  font-weight: 800;
+  font-size: 1.15rem;
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.25);
 }
 
 .hp-login-panel h1 {
   margin-bottom: 22px;
-  color: #1e232d;
-  font-size: 1.55rem;
+  color: #0f172a;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 .hp-login-form {
@@ -63,25 +67,26 @@
 
 .hp-login-form label {
   margin-top: 4px;
-  color: #394150;
-  font-size: 0.92rem;
-  font-weight: 700;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .hp-login-form input {
   width: 100%;
   min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid #cfd6e2;
-  border-radius: 7px;
-  background: #ffffff;
-  color: #1e232d;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
   font-size: 1rem;
 }
 
 .hp-login-form input:focus {
+  background: #ffffff;
   border-color: #e50914;
-  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.12);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.14);
   outline: none;
 }
 
@@ -89,25 +94,27 @@
 .hp-ghost-button,
 .hp-action-button,
 .hp-copy-button {
-  min-height: 44px;
-  border-radius: 7px;
-  font-weight: 800;
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 700;
 }
 
 .hp-primary-button {
   margin-top: 10px;
-  background: #e50914;
+  background: linear-gradient(135deg, #e50914 0%, #c10712 100%);
   color: #ffffff;
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.24);
 }
 
 .hp-primary-button:hover:not(:disabled) {
-  background: #b20710;
+  background: linear-gradient(135deg, #c10712 0%, #9b050d 100%);
 }
 
 .hp-primary-button:disabled,
 .hp-action-button:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.5;
+  box-shadow: none;
 }
 
 .hp-dashboard-panel {
@@ -120,29 +127,32 @@
   justify-content: space-between;
   gap: 16px;
   margin-bottom: 16px;
-  padding: 16px;
-  border-radius: 8px;
-  background: #221f1f;
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #141416 0%, #221c1d 100%);
+  border-bottom: 2px solid #e50914;
   color: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
 }
 
 .hp-eyebrow,
 .hp-status-label {
   display: block;
-  color: #737d8c;
-  font-size: 0.74rem;
-  font-weight: 850;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .hp-dashboard-header .hp-eyebrow {
-  color: rgba(255, 255, 255, 0.68);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .hp-dashboard-header h1 {
-  margin-top: 3px;
-  font-size: 1.32rem;
+  margin-top: 2px;
+  font-size: 1.28rem;
+  font-weight: 800;
 }
 
 .hp-account-actions {
@@ -155,44 +165,46 @@
 .hp-account-actions span {
   max-width: 120px;
   overflow: hidden;
-  color: rgba(255, 255, 255, 0.84);
-  font-size: 0.9rem;
-  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.88rem;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .hp-ghost-button {
-  padding: 0 13px;
-  border: 1px solid rgba(255, 255, 255, 0.46);
-  background: rgba(255, 255, 255, 0.12);
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
+  font-size: 0.85rem;
 }
 
 .hp-ghost-button:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .hp-status-card,
 .hp-result-box,
 .hp-alert {
-  border-radius: 8px;
+  border-radius: 14px;
   background: #ffffff;
-  box-shadow: 0 8px 22px rgba(28, 34, 45, 0.07);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 }
 
 .hp-status-card {
   display: grid;
-  min-height: 124px;
+  min-height: 120px;
   align-content: center;
   gap: 8px;
   margin-bottom: 14px;
   padding: 22px;
-  border: 1px solid #dfe5ee;
+  border: 1px solid #e2e8f0;
 }
 
 .hp-status-card strong {
-  color: #1e232d;
+  color: #0f172a;
   font-size: 1.08rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
@@ -207,54 +219,49 @@
 
 .hp-action-button {
   display: grid;
-  min-height: 92px;
+  min-height: 94px;
   align-content: center;
   justify-items: center;
   gap: 8px;
   padding: 14px 10px;
   color: #ffffff;
+  border-radius: 14px;
 }
 
 .hp-action-button:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .hp-action-button span {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   place-items: center;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.22);
   font-size: 0.9rem;
 }
 
 .hp-action-button strong {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   line-height: 1.2;
   text-align: center;
 }
 
 .hp-action-pick {
-  background: #e50914;
-}
-
-.hp-action-pick:hover:not(:disabled) {
-  background: #b20710;
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+  box-shadow: 0 8px 20px rgba(229, 9, 20, 0.24);
 }
 
 .hp-action-generate {
-  background: #1768ac;
-}
-
-.hp-action-generate:hover:not(:disabled) {
-  background: #0d4f88;
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.24);
 }
 
 .hp-result-box {
   overflow: hidden;
   margin-bottom: 14px;
-  border: 1px solid #dce6f8;
+  border: 1px solid #bfdbfe;
 }
 
 .hp-result-header {
@@ -263,34 +270,35 @@
   justify-content: space-between;
   gap: 12px;
   padding: 11px 14px;
-  background: #eef5ff;
-  color: #1768ac;
+  background: #eff6ff;
+  color: #1d4ed8;
   font-size: 0.85rem;
-  font-weight: 850;
+  font-weight: 700;
 }
 
 .hp-copy-button {
   min-height: 34px;
   padding: 0 13px;
-  background: #1768ac;
+  background: #1d4ed8;
   color: #ffffff;
+  font-size: 0.82rem;
 }
 
 .hp-copy-button:hover {
-  background: #0d4f88;
+  background: #1e40af;
 }
 
 .hp-copy-button.copied {
-  background: #1e7f43;
+  background: #15803d;
 }
 
 .hp-result-box p {
   max-height: 160px;
   overflow: auto;
   padding: 14px;
-  color: #303947;
-  font-family: 'Courier New', monospace;
-  font-size: 0.86rem;
+  color: #1e293b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -298,24 +306,25 @@
 .hp-alert {
   padding: 12px 14px;
   border: 1px solid transparent;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.45;
+  font-size: 0.9rem;
 }
 
 .hp-alert-error {
-  border-color: #f2b9bd;
-  background: #fff1f2;
-  color: #9a2029;
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #991b1b;
 }
 
 @media (max-width: 480px) {
   .hp-app-shell {
-    padding: max(10px, env(safe-area-inset-top)) 10px
-      max(10px, env(safe-area-inset-bottom));
+    padding: max(12px, env(safe-area-inset-top)) 12px
+      max(12px, env(safe-area-inset-bottom));
   }
 
   .hp-login-panel {
-    padding: 22px;
+    padding: 24px 20px;
   }
 
   .hp-dashboard-header {

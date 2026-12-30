@@ -44,6 +44,19 @@ function FileManagement() {
       return;
     }
 
+    if (uploadedFiles.length > 100) {
+      setError('Maksimal 100 file per unggahan.');
+      setSuccess('');
+      return;
+    }
+
+    const oversizedFiles = uploadedFiles.filter(file => file.size > 2 * 1024 * 1024);
+    if (oversizedFiles.length > 0) {
+      setError(`Ukuran file melebihi batas 2 MB: ${oversizedFiles.map(file => file.name).join(', ')}`);
+      setSuccess('');
+      return;
+    }
+
     try {
       setUploading(true);
       setUploadCount(uploadedFiles.length);

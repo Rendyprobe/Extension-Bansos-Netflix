@@ -14,7 +14,10 @@ function Login({ onLogin }) {
     setError('');
 
     try {
-      const response = await api.login(username, password);
+      const response = await api.login(username.trim(), password);
+      if (response.user?.role !== 'admin') {
+        throw new Error('Akses ditolak: hanya akun admin yang dapat masuk.');
+      }
       onLogin(response.token, response.user);
     } catch (err) {
       setError(err.message || 'Login failed');

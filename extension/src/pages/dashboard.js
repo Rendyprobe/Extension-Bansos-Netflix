@@ -17,6 +17,16 @@ async function initDashboard() {
       return;
     }
 
+    try {
+      const freshUser = await window.api.getCurrentUser();
+      await chrome.storage.local.set({ user_data: freshUser });
+    } catch (err) {
+      if (err.status === 401) {
+        window.location.href = 'login.html';
+        return;
+      }
+    }
+
     await loadUserInfo();
     setupEventListeners();
   } catch (error) {

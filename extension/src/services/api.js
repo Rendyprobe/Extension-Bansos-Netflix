@@ -2,10 +2,26 @@
  * API Service untuk komunikasi dengan backend
  */
 
+const DEFAULT_API_URL = 'https://bansos-netflix-api.25051204307.workers.dev';
+
+function isAllowedApiUrl(value) {
+  if (typeof value !== 'string' || !value) return false;
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol === 'https:') return true;
+    if (parsed.protocol === 'http:' && (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1')) {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 const api = {
   async getApiUrl() {
     const result = await chrome.storage.local.get('api_url');
-    return result.api_url || 'https://bansos-netflix-api.25051204307.workers.dev';
+    return isAllowedApiUrl(result.api_url) ? result.api_url : DEFAULT_API_URL;
   },
 
   async makeRequest(endpoint, options = {}) {
@@ -32,9 +48,15 @@ const api = {
 
       const response = await fetch(url, config);
 
+      if (response.status === 401 && !endpoint.includes('/auth/login')) {
+        await chrome.storage.local.remove(['auth_token', 'user_data']);
+      }
+
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
-        throw new Error(error.message || `HTTP ${response.status}`);
+        const err = new Error(error.message || `HTTP ${response.status}`);
+        err.status = response.status;
+        throw err;
       }
 
       return await response.json();

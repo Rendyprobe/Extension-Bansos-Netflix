@@ -8,27 +8,29 @@
   height: 100%;
   width: 100%;
   overflow: hidden;
-  border: 1px solid rgba(34, 31, 31, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
   border-radius: 16px;
   background: white;
-  box-shadow: 0 14px 34px rgba(34, 31, 31, 0.16);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
 }
 
 .header {
-  background: linear-gradient(135deg, var(--primary-color) 0%, #b20710 100%);
+  background: linear-gradient(135deg, #141416 0%, #241a1b 100%);
   color: white;
   padding: 14px 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  border-bottom: 2px solid var(--primary-color);
   border-radius: 15px 15px 0 0;
   flex-shrink: 0;
 }
 
 .header h1 {
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   margin: 0;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .user-section {
@@ -38,30 +40,35 @@
 }
 
 .user-section span {
-  font-size: 0.8rem;
-  opacity: 0.9;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 9px;
+  border-radius: 999px;
 }
 
 .btn-logout {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
   color: white;
-  border: 1px solid rgba(255,255,255,0.6);
-  padding: 4px 10px;
-  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 10px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 0.75rem;
+  font-weight: 600;
   transition: background 0.2s;
 }
 
 .btn-logout:hover {
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .content {
   flex: 1;
   overflow-y: auto;
   padding: 16px;
-  background: #f7f8fa;
+  background: #f8fafc;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -71,12 +78,12 @@
 
 .status-card {
   background: white;
-  border: 1px solid #e8e8e8;
-  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   padding: 20px 16px;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  min-height: 120px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  min-height: 124px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -94,28 +101,29 @@
 
 .status-text {
   font-size: 0.95rem;
-  font-weight: 600;
-  color: #444;
+  font-weight: 700;
+  color: #1e293b;
   margin-bottom: 4px;
 }
 
 .status-sub {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 .status-label {
-  font-size: 0.75rem;
-  color: #999;
+  font-size: 0.72rem;
+  color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   margin-bottom: 4px;
 }
 
 .bahan-name {
   font-size: 1rem;
   font-weight: 700;
-  color: #222;
+  color: #0f172a;
   margin-bottom: 10px;
   word-break: break-word;
 }
@@ -128,16 +136,16 @@
   gap: 5px;
   padding: 5px 12px;
   border-radius: 20px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
 }
 
 .exp-icon { font-size: 0.9rem; }
 
-.exp-ok      { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
-.exp-warning { background: #fff8e1; color: #f57f17; border: 1px solid #ffe082; }
-.exp-critical{ background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
-.exp-unknown { background: #f3f3f3; color: #888;    border: 1px solid #ddd; }
+.exp-ok      { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.exp-warning { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.exp-critical{ background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.exp-unknown { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
 
 /* ─── Action Buttons ─────────────────────────────────────────────────────── */
 
@@ -155,11 +163,11 @@
   gap: 6px;
   padding: 14px 8px;
   border: none;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
   font-weight: 700;
-  transition: all 0.2s;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
 }
 
 .btn-action:disabled {
@@ -169,7 +177,7 @@
 }
 
 .btn-action .btn-icon {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   line-height: 1;
 }
 
@@ -179,33 +187,33 @@
 }
 
 .btn-ambil {
-  background: linear-gradient(135deg, #e50914, #b20710);
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
   color: white;
 }
 
 .btn-ambil:not(:disabled):hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgba(229, 9, 20, 0.35);
+  box-shadow: 0 6px 16px rgba(229, 9, 20, 0.32);
 }
 
 .btn-generate {
-  background: linear-gradient(135deg, #1976d2, #0d47a1);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   color: white;
 }
 
 .btn-generate:not(:disabled):hover {
   transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgba(25, 118, 210, 0.35);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.32);
 }
 
 /* ─── Result Box ─────────────────────────────────────────────────────────── */
 
 .result-box {
   background: white;
-  border: 1px solid #e8e8e8;
-  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
 }
 
 .result-header {
@@ -213,36 +221,36 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 14px;
-  background: #f0f4ff;
-  border-bottom: 1px solid #dde5ff;
+  background: #eff6ff;
+  border-bottom: 1px solid #dbeafe;
 }
 
 .result-title {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #1976d2;
+  color: #1d4ed8;
 }
 
 .btn-copy-inline {
-  background: #1976d2;
+  background: #1d4ed8;
   color: white;
   border: none;
   padding: 4px 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
 }
 
-.btn-copy-inline:hover  { background: #0d47a1; }
-.btn-copy-inline.copied { background: #2e7d32; }
+.btn-copy-inline:hover  { background: #1e40af; }
+.btn-copy-inline.copied { background: #15803d; }
 
 .result-content {
   padding: 12px 14px;
-  font-family: 'Courier New', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.78rem;
-  color: #333;
+  color: #1e293b;
   word-break: break-all;
   white-space: pre-wrap;
   max-height: 110px;

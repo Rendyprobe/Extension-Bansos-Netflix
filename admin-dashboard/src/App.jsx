@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import ExtensionInstall from './components/ExtensionInstall';
 import HpApp from './pages/HpApp';
+import api from './services/api';
 import './App.css';
 
 function App() {
@@ -10,18 +11,59 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState(null);
 
-  useEffect(() => {
-    // Check if user is logged in
-    const token = localStorage.getItem('auth_token');
-    const userData = localStorage.getItem('user_data');
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem('auth_token');
+    localStorage.removeItem('user_data');
+    setUser(null);
+    setIsLoggedIn(false);
+  }, []);
 
-    if (token && userData) {
-      setIsLoggedIn(true);
-      setUser(JSON.parse(userData));
+  useEffect(() => {
+    const token = localStorage.getItem('auth_token');
+    const rawUserData = localStorage.getItem('user_data');
+
+    if (!token || !rawUserData) {
+      setLoading(false);
+      return;
     }
 
-    setLoading(false);
-  }, []);
+    try {
+      const parsed = JSON.parse(rawUserData);
+      if (!parsed || parsed.role !== 'admin') {
+        handleLogout();
+        setLoading(false);
+        return;
+      }
+    } catch {
+      handleLogout();
+      setLoading(false);
+      return;
+    }
+
+    api
+      .getMe()
+      .then((freshUser) => {
+        if (!freshUser || freshUser.role !== 'admin') {
+          handleLogout();
+          return;
+        }
+        localStorage.setItem('user_data', JSON.stringify(freshUser));
+        setUser(freshUser);
+        setIsLoggedIn(true);
+      })
+      .catch(() => {
+        handleLogout();
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [handleLogout]);
+
+  useEffect(() => {
+    const onUnauthorized = () => handleLogout();
+    window.addEventListener('admin-unauthorized', onUnauthorized);
+    return () => window.removeEventListener('admin-unauthorized', onUnauthorized);
+  }, [handleLogout]);
 
   const handleLogin = (token, userData) => {
     localStorage.setItem('auth_token', token);
@@ -30,14 +72,13 @@ function App() {
     setIsLoggedIn(true);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('auth_token');
-    localStorage.removeItem('user_data');
-    setUser(null);
-    setIsLoggedIn(false);
-  };
-
+  const hostname = window.location.hostname;
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+  if ((hostname === 'bansosnetflix.my.id' || hostname === 'www.bansosnetflix.my.id') && path === '/') {
+    window.location.replace('/hp');
+    return null;
+  }
 
   if (path === '/hp') {
     return <HpApp />;

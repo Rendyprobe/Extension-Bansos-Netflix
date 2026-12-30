@@ -30,7 +30,7 @@ export function clearHpSession() {
 }
 
 async function getApiUrl() {
-  return localStorage.getItem(HP_STORAGE_KEYS.API_URL) || API_URL;
+  return API_URL;
 }
 
 const hpApi = {

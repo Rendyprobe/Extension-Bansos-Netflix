@@ -22,6 +22,12 @@ const api = {
 
       const response = await fetch(url, config);
 
+      if (response.status === 401 && !endpoint.includes('/auth/login')) {
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user_data');
+        window.dispatchEvent(new Event('admin-unauthorized'));
+      }
+
       if (!response.ok) {
         const error = await response.json().catch(() => ({}));
         throw new Error(error.message || `HTTP ${response.status}`);
